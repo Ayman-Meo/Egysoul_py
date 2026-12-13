@@ -22,6 +22,13 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
+var languageSelect = document.getElementById("language-select");
+if (languageSelect) {
+  languageSelect.addEventListener("change", function () {
+    languageSelect.form.requestSubmit();
+  });
+}
+
 // Persist the selected theme across all Soul pages.
 var themeToggle = document.getElementById("theme-toggle");
 if (themeToggle) {

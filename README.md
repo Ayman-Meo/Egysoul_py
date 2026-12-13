@@ -238,6 +238,14 @@ uv run python manage.py runserver
 
 Then open <http://127.0.0.1:8000/>.
 
+The current Cloudflare tunnel origin is trusted for language-switch POSTs. If
+the tunnel URL changes, set `DJANGO_CSRF_TRUSTED_ORIGINS` to its exact HTTPS
+origin before starting Django, for example:
+
+```bash
+export DJANGO_CSRF_TRUSTED_ORIGINS=https://your-new-name.trycloudflare.com
+```
+
 ### Demo accounts (local dev only)
 
 | Role     | Username         | Password   |
@@ -255,7 +263,7 @@ Or just use **Sign up** on the landing page and pick a role.
 uv run python manage.py test
 ```
 
-18 tests cover the auth flow (`is_pharmacy` routing, role guards), the supplier
+23 tests cover the auth flow (`is_pharmacy` routing, role guards), the supplier
 selling page, pharmacy search filters, cart/checkout (one order per supplier,
 stock validation), the order lifecycle (supplier status flow, pharmacy receipt
 → inventory, cancellation rules, ownership), and the supplier

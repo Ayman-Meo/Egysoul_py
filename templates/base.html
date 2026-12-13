@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Soul securely connects pharmacies and medicine suppliers — search, order, and track every delivery in one place.">
+  <meta name="description" content="{% trans 'Browse distributor products, place orders, and track deliveries with Soul.' %}">
   <title>{% block title %}Soul — Pharmacy ↔ Supplier{% endblock %}</title>
-  <link rel="icon" href="{% static 'imag/logo-mark.jpg' %}">
+  <link rel="icon" href="{% static 'imag/logo.jpg' %}?v=20261213.1">
   <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261213.3">
   <script>
     (function () {
@@ -22,7 +22,7 @@
 <header class="topnav">
   <div class="container">
     <a class="logo" href="{% url 'core:landing' %}" aria-label="{% trans 'Soul — home' %}">
-      <img class="brand-logo" src="{% static 'imag/logo-mark.jpg' %}" alt="" width="256" height="256">
+      <img class="brand-logo" src="{% static 'imag/logo.jpg' %}?v=20261213.1" alt="" width="256" height="256">
       Soul
     </a>
     {% if user.is_authenticated %}
@@ -53,7 +53,7 @@
         <a href="{% url 'core:landing' %}#about">{% trans "About us" %}</a>
         <a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
         <a href="{% url 'accounts:signup' %}?role=pharmacy">{% trans "Join as a pharmacy" %}</a>
-        <a class="btn small" href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a supplier" %}</a>
+        <a class="btn small" href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a distributor" %}</a>
       </nav>
     {% endif %}
     <form class="language-switch" method="post" action="{% url 'set_language' %}">
@@ -64,7 +64,6 @@
         <option value="en" {% if LANGUAGE_CODE == "en" %}selected{% endif %}>English</option>
         <option value="ar" {% if LANGUAGE_CODE == "ar" %}selected{% endif %}>العربية</option>
       </select>
-      <button class="btn small" type="submit">{% trans "Change" %}</button>
     </form>
     <button class="theme-toggle" id="theme-toggle" type="button"
             aria-label="{% trans 'Switch to dark mode' %}" title="{% trans 'Switch to dark mode' %}"
@@ -98,10 +97,10 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="{% url 'core:landing' %}">
-          <img class="brand-logo" src="{% static 'imag/logo-mark.jpg' %}" alt="" width="256" height="256">
+          <img class="brand-logo" src="{% static 'imag/logo.jpg' %}?v=20261213.1" alt="" width="256" height="256">
           Soul
         </a>
-        <p>{% trans "Connecting pharmacies and medicine suppliers — so the right medicines reach the right shelves, safely." %}</p>
+        <p>{% trans "Soul helps pharmacies and distributors manage product orders and deliveries in one place." %}</p>
       </div>
       <nav class="footer-col" aria-label="{% trans 'Explore' %}">
         <h4>{% trans "Explore" %}</h4>
@@ -122,7 +121,7 @@
             <li><a href="{% url 'core:landing' %}#about">{% trans "About us" %}</a></li>
             <li><a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></li>
             <li><a href="{% url 'accounts:signup' %}?role=pharmacy">{% trans "Join as a pharmacy" %}</a></li>
-            <li><a href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a supplier" %}</a></li>
+            <li><a href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a distributor" %}</a></li>
           {% endif %}
         </ul>
       </nav>
@@ -138,10 +137,10 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="year-now">2026</span> Soul. {% trans "All rights reserved." %}</span>
-      <span>{% trans "Made for pharmacies and suppliers — handled with care." %}</span>
+      <span>{% trans "Made for pharmacies and distributors." %}</span>
     </div>
   </div>
 </footer>
-<script src="{% static 'js/main.js' %}?v=20261213.1"></script>
+<script src="{% static 'js/main.js' %}?v=20261213.2"></script>
 </body>
 </html>

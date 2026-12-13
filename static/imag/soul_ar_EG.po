@@ -1,0 +1,495 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar_EG\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Search online"
+msgstr "البحث عن المنتجات"
+
+msgid "My orders"
+msgstr "طلباتي"
+
+msgid "Inventory"
+msgstr "المخزون"
+
+msgid "Cart"
+msgstr "السلة"
+
+msgid "Selling page"
+msgstr "صفحة البيع"
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "Analysis"
+msgstr "التحليلات"
+
+msgid "Regular customers"
+msgstr "العملاء المعتادون"
+
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "About us"
+msgstr "من نحن"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Join as a pharmacy"
+msgstr "التسجيل كصيدلية"
+
+msgid "Join as a supplier"
+msgstr "التسجيل كمورّد"
+
+msgid "Connecting pharmacies and medicine suppliers — so the right medicines reach the right shelves, safely."
+msgstr "نربط الصيدليات بمورّدي الأدوية، علشان الدواء المناسب يوصل للمكان المناسب بأمان."
+
+msgid "Explore"
+msgstr "استكشف"
+
+msgid "Pharmacy dashboard"
+msgstr "لوحة تحكم الصيدلية"
+
+msgid "Supplier dashboard"
+msgstr "لوحة تحكم المورّد"
+
+msgid "Safe by design"
+msgstr "الأمان جزء أساسي من تصميم المنصة"
+
+msgid "Secure sign-in and password rules"
+msgstr "تسجيل دخول آمن وقواعد لحماية كلمات المرور"
+
+msgid "Role-based access for every account"
+msgstr "صلاحيات مناسبة لكل نوع حساب"
+
+msgid "Stock validated at checkout"
+msgstr "نتأكد من توافر المنتجات قبل تأكيد الطلب"
+
+msgid "Tracked from order to delivery"
+msgstr "تابع طلبك من وقت إنشائه لحد ما يوصل"
+
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
+
+msgid "Made for pharmacies and suppliers — handled with care."
+msgstr "منصة للصيدليات ومورّدي الأدوية، مصممة لتسهيل التعامل بينهم."
+
+msgid "Soul — Pharmacies and Suppliers"
+msgstr "سول — منصة الصيدليات ومورّدي الأدوية"
+
+msgid "Pharmacies and suppliers · One secure home"
+msgstr "الصيدليات ومورّدو الأدوية · كل تعاملاتك في منصة واحدة وآمنة"
+
+msgid "Medicine supply you can"
+msgstr "توريد أدوية تقدر"
+
+msgid "trust"
+msgstr "تعتمد عليه"
+
+msgid "from supplier to shelf."
+msgstr "من المورّد لحد رف الصيدلية."
+
+msgid "Soul connects pharmacies with medicine suppliers in one safe place: search, order, and follow every delivery — from the first click to the pharmacy shelf."
+msgstr "سول بتجمع الصيدليات ومورّدي الأدوية في منصة واحدة آمنة؛ تقدر تبحث عن المنتجات، وتطلبها، وتتابع كل شحنة من أول الطلب لحد وصولها للصيدلية."
+
+msgid "Secure accounts"
+msgstr "حسابات آمنة"
+
+msgid "Role-based access"
+msgstr "صلاحيات حسب نوع الحساب"
+
+msgid "Stock checked at checkout"
+msgstr "التحقق من المخزون عند إتمام الطلب"
+
+msgid "Order confirmed"
+msgstr "تم تأكيد الطلب"
+
+msgid "Your supplier is preparing it"
+msgstr "المورّد بيجهّز طلبك"
+
+msgid "Tracked to your door"
+msgstr "تابع طلبك لحد ما يوصل"
+
+msgid "Pending → shipped → delivered"
+msgstr "قيد الانتظار ← تم الشحن ← تم التسليم"
+
+msgid "How it works"
+msgstr "كيف تعمل المنصة"
+
+msgid "Three simple steps — whether you keep the shelves full or supply them."
+msgstr "3 خطوات بسيطة، سواء كنت بتطلب الأدوية لصيدليتك أو بتورّدها."
+
+msgid "Built for both sides of the counter"
+msgstr "مصممة لتناسب الصيدليات والمورّدين"
+
+msgid "One platform, two tailored experiences — each kept safely separate."
+msgstr "منصة واحدة بتوفّر تجربة مناسبة لكل طرف، مع فصل صلاحيات الصيدليات عن المورّدين."
+
+msgid "For pharmacies"
+msgstr "للصيدليات"
+
+msgid "For suppliers"
+msgstr "للمورّدين"
+
+msgid "Care you can see, from shelf to doorstep"
+msgstr "متابعة واهتمام من رف الصيدلية لحد بابها"
+
+msgid "The everyday moments Soul keeps organised — so patients are never left waiting."
+msgstr "سول بتنظّم تفاصيل الشغل اليومية، علشان تساعد الصيدليات توفّر احتياجات عملائها في الوقت المناسب."
+
+msgid "Ready to feel safe about your supply?"
+msgstr "عايز تدير طلبات وتوريدات الأدوية بثقة؟"
+
+msgid "Join Soul today and keep your medicines moving with confidence."
+msgstr "سجّل في سول وخلّي متابعة طلبات وتوريدات الأدوية أسهل."
+
+msgid "Sign in — Soul"
+msgstr "تسجيل الدخول — سول"
+
+msgid "Welcome back. Pharmacy and supplier accounts sign in the same way — we route you to your dashboard."
+msgstr "أهلًا بعودتك. سجّل دخولك بنفس الطريقة سواء كان حسابك لصيدلية أو لمورّد، وهنوجّهك للوحة التحكم المناسبة."
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "New to Soul?"
+msgstr "لسه معندكش حساب على سول؟"
+
+msgid "or"
+msgstr "أو"
+
+msgid "join as a supplier"
+msgstr "سجّل كمورّد"
+
+msgid "Secure sign-in — your password is always protected."
+msgstr "تسجيل دخول آمن لحماية كلمة المرور وحسابك."
+
+msgid "We route you safely to your pharmacy or supplier dashboard."
+msgstr "هنوجّهك للوحة التحكم الخاصة بحسابك، سواء كنت صيدلية أو مورّد."
+
+msgid "Sign up — Soul"
+msgstr "إنشاء حساب — سول"
+
+msgid "Create your supplier account and start managing your catalogue and orders."
+msgstr "أنشئ حساب المورّد وابدأ في إدارة المنتجات والطلبات."
+
+msgid "Create your pharmacy account and start searching, ordering, and tracking medicines."
+msgstr "أنشئ حساب الصيدلية وابدأ في البحث عن الأدوية وطلبها ومتابعة الشحنات."
+
+msgid "Confirm password"
+msgstr "تأكيد كلمة المرور"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Phone"
+msgstr "رقم الموبايل"
+
+msgid "City"
+msgstr "المدينة"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Sign up and go to my dashboard"
+msgstr "إنشاء الحساب والانتقال للوحة التحكم"
+
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+msgid "Your role decides your dashboard — and only your role's pages open to you."
+msgstr "نوع حسابك هو اللي بيحدد لوحة التحكم والصفحات المتاحة ليك."
+
+msgid "Protected by strong password rules from the start."
+msgstr "حسابك محمي من البداية بقواعد قوية لكلمات المرور."
+
+msgid "Pharmacy dashboard — Soul"
+msgstr "لوحة تحكم الصيدلية — سول"
+
+msgid "Welcome,"
+msgstr "أهلًا،"
+
+msgid "Your stock and orders at a glance."
+msgstr "ملخص سريع لمخزونك وطلباتك."
+
+msgid "Search medicines online"
+msgstr "ابحث عن الأدوية"
+
+msgid "Products in stock"
+msgstr "المنتجات المتوفرة بالمخزون"
+
+msgid "Pending orders"
+msgstr "الطلبات المعلّقة"
+
+msgid "Total spent"
+msgstr "إجمالي المشتريات"
+
+msgid "Suppliers used"
+msgstr "عدد المورّدين اللي تعاملت معاهم"
+
+msgid "Needs reorder"
+msgstr "منتجات محتاجة إعادة طلب"
+
+msgid "Product"
+msgstr "المنتج"
+
+msgid "On hand"
+msgstr "الكمية المتوفرة"
+
+msgid "Reorder at"
+msgstr "إعادة الطلب عند وصول الكمية إلى"
+
+msgid "Manage inventory"
+msgstr "إدارة المخزون"
+
+msgid "Nothing low right now."
+msgstr "مفيش منتجات قربت تخلص حاليًا."
+
+msgid "Recent orders"
+msgstr "الطلبات الأخيرة"
+
+msgid "Order"
+msgstr "الطلب"
+
+msgid "Supplier"
+msgstr "المورّد"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "View all orders"
+msgstr "عرض جميع الطلبات"
+
+msgid "No orders yet."
+msgstr "لسه مفيش طلبات."
+
+msgid "Supplier dashboard — Soul"
+msgstr "لوحة تحكم المورّد — سول"
+
+msgid "Here's your business at a glance."
+msgstr "ده ملخص سريع لنشاطك التجاري."
+
+msgid "Add product"
+msgstr "إضافة منتج"
+
+msgid "Revenue (confirmed +)"
+msgstr "الإيرادات (من الطلبات المؤكدة وما بعدها)"
+
+msgid "Protected accounts"
+msgstr "حسابات محمية"
+
+msgid "Secure sign-in with strong password rules — your business account stays yours."
+msgstr "تسجيل دخول آمن وقواعد قوية لكلمات المرور علشان تحافظ على حساب نشاطك التجاري."
+
+msgid "Right people, right pages"
+msgstr "كل حساب له الصلاحيات المناسبة"
+
+msgid "Pharmacies and suppliers each see only their own side — role-based access on every page."
+msgstr "كل صيدلية وكل مورّد بيشوفوا الصفحات الخاصة بحسابهم فقط، مع تطبيق الصلاحيات على كل صفحة."
+
+msgid "No surprises at checkout"
+msgstr "تأكد من توافر المنتجات قبل تأكيد الطلب"
+
+msgid "Stock is validated before your order is placed, so you never order what isn't there."
+msgstr "بنتأكد من الكميات المتاحة قبل إرسال الطلب، علشان متطلبش منتج غير متوفر."
+
+msgid "A clear order journey"
+msgstr "مسار واضح للطلب"
+
+msgid "Every order moves Pending → Confirmed → Shipped → Delivered — nothing happens in the dark."
+msgstr "كل طلب بيمر بمراحل واضحة: قيد الانتظار ← تم التأكيد ← تم الشحن ← تم التسليم."
+
+msgid "Choose your side"
+msgstr "اختار نوع حسابك"
+
+msgid "Join as a"
+msgstr "سجّل كـ"
+
+msgid "pharmacy"
+msgstr "صيدلية"
+
+msgid "or a"
+msgstr "أو بصفتك"
+
+msgid "supplier"
+msgstr "مورّد"
+
+msgid "We place you on the dashboard built for your role."
+msgstr "هنوجّهك للوحة التحكم المناسبة لنوع حسابك."
+
+msgid "Search, list and order"
+msgstr "ابحث عن المنتجات واطلبها"
+
+msgid "Pharmacies search every supplier's medicines online; suppliers publish their catalogue on their selling page."
+msgstr "الصيدليات تقدر تبحث عن منتجات كل المورّدين أونلاين، والمورّدين يقدروا يعرضوا منتجاتهم في صفحة البيع الخاصة بيهم."
+
+msgid "Track and restock"
+msgstr "تابع الطلبات وجدّد المخزون"
+
+msgid "Follow each order to delivery, confirm receipt, and watch your inventory update — with low-stock alerts on hand."
+msgstr "تابع كل طلب لحد ما يوصل، وأكّد الاستلام، وشوف تحديث المخزون أولًا بأول، مع تنبيهات لما الكميات تقل."
+
+msgid "Your own selling page — manage your product catalogue"
+msgstr "صفحة بيع خاصة بيك لإدارة المنتجات"
+
+msgid "Confirm → ship → deliver, one clear step at a time"
+msgstr "أكّد الطلب ← اشحنه ← سلّمه، خطوة بخطوة"
+
+msgid "Analysis dashboard: revenue, top products and trends"
+msgstr "لوحة تحليلات تعرض الإيرادات والمنتجات الأكثر مبيعًا واتجاهات البيع"
+
+msgid "Find pharmacies online and follow your regular customers"
+msgstr "ابحث عن الصيدليات وتابع عملاءك المعتادين"
+
+msgid "Search medicines from all suppliers, online, in one place"
+msgstr "ابحث عن منتجات كل المورّدين من مكان واحد"
+
+msgid "Cart and checkout — one order per supplier, stock validated"
+msgstr "سلة المشتريات وتأكيد الطلب؛ بيتعمل طلب منفصل لكل مورّد بعد التأكد من توافر الكميات"
+
+msgid "Track orders and confirm deliveries when they arrive"
+msgstr "تابع الطلبات وأكّد استلامها لما توصل"
+
+msgid "Inventory with reorder levels and low-stock alerts"
+msgstr "إدارة المخزون، وتحديد حد إعادة الطلب، واستقبال تنبيهات عند انخفاض الكميات"
+
+msgid "Fuller shelves, fewer surprises"
+msgstr "رفوف ممتلئة ومفاجآت أقل"
+
+msgid "Search every supplier at once and reorder before stock runs low."
+msgstr "ابحث عند كل المورّدين وجدّد طلبك قبل ما المنتجات تخلص."
+
+msgid "Know exactly what you have"
+msgstr "اعرف الكميات المتوفرة عندك بدقة"
+
+msgid "Live inventory counts and reorder alerts keep your shelves honest."
+msgstr "تابع كميات المخزون باستمرار واستقبل تنبيهات قبل ما المنتجات تخلص."
+
+msgid "Handled with care, every delivery"
+msgstr "كل طلب بيتابع بعناية لحد التسليم"
+
+msgid "Each order is tracked from confirmation to the moment it reaches your door."
+msgstr "تابع كل طلب من وقت تأكيده لحد ما يوصل لحد باب الصيدلية."
+
+msgid "Soul"
+msgstr "سول"
+
+msgid "working title"
+msgstr "اسم مبدئي"
+
+msgid "is built by"
+msgstr "من تطوير"
+
+msgid "The East"
+msgstr "فريق The East"
+
+msgid "a computer science student team. We started from a simple frustration: independent pharmacies buy from many wholesalers and distributors, often by phone and WhatsApp — and it is slow to find out who has an item today, on what terms, and to keep a clean record of orders."
+msgstr "فريق من طلاب علوم الحاسب. بدأت فكرتنا من مشكلة بنقابلها في سوق الدواء: الصيدليات المستقلة بتتعامل مع تجار جملة ومورّدين كتير، وغالبًا بتطلب منهم عن طريق التليفون أو واتساب. وده بيخلّي معرفة المنتج المتوفر عند كل مورّد وسعره وشروطه، وكمان متابعة الطلبات وتسجيلها، عملية صعبة وتستغرق وقت."
+
+msgid "Our answer is deliberately small and practical: a lightweight tool where a pharmacy sees current offers from"
+msgstr "حلّنا بسيط وعملي: منصة خفيفة تقدر الصيدلية من خلالها تشوف العروض المتاحة حاليًا من"
+
+msgid "the distributors it already trusts"
+msgstr "المورّدين اللي بتتعامل معاهم وبتثق فيهم"
+
+msgid "and sends structured orders in seconds, while distributors keep their own prices, credit terms, and delivery. In version 1 we do not handle payments, financing, or logistics — just clearer, calmer ordering for both sides."
+msgstr "وتبعت طلبات واضحة ومنظّمة في ثوانٍ، مع احتفاظ كل مورّد بأسعاره وشروط البيع والتوصيل الخاصة بيه. في الإصدار الأول، المنصة مش بتتعامل مع المدفوعات أو التمويل أو خدمات الشحن؛ هدفنا بس نخلي عملية الطلب أوضح وأسهل للطرفين."
+
+msgid "Built for Egypt's independent pharmacies and small–mid-size wholesalers and distributors"
+msgstr "مصممة للصيدليات المستقلة وتجار الجملة والمورّدين الصغيرين ومتوسطي الحجم في مصر"
+
+msgid "Role-based dashboards — search and order with inventory for pharmacies; selling page, analytics and order tracking for distributors"
+msgstr "لوحات تحكم حسب نوع الحساب: بحث وطلبات وإدارة مخزون للصيدليات، وصفحة بيع وتحليلات ومتابعة طلبات للمورّدين"
+
+msgid "A student-team MVP, planned for testing with a small pilot of real pharmacies and distributors"
+msgstr "نسخة أولية بيطوّرها فريق طلابي، ومخطط تجربتها مع عدد محدود من الصيدليات والمورّدين الفعليين"
+
+msgid "Soul — home"
+msgstr "سول — الصفحة الرئيسية"
+
+msgid "Switch to dark mode"
+msgstr "التبديل إلى الوضع الداكن"
+
+msgid "Switch to light mode"
+msgstr "التبديل إلى الوضع الفاتح"
+
+msgid "Why you can feel safe on Soul"
+msgstr "لماذا يمكنك استخدام سول بأمان"
+
+msgid "How Soul works"
+msgstr "كيف تعمل سول"
+
+msgid "For pharmacies and suppliers"
+msgstr "للصيدليات والمورّدين"
+
+msgid "From shelf to doorstep"
+msgstr "من الرف حتى بابك"
+
+msgid "Pharmacist holding a medicine box and capsule pack in a pharmacy"
+msgstr "صيدلي يحمل علبة دواء وشريط كبسولات داخل صيدلية"
+
+msgid "Pharmacist checking medicine stock in a pharmacy"
+msgstr "صيدلي بيراجع مخزون الأدوية في الصيدلية"
+
+msgid "Pharmacist standing in a well-stocked pharmacy"
+msgstr "صيدلي واقف داخل صيدلية مليانة بالمنتجات"
+
+msgid "Pharmacy shelves stocked with various medicinal products"
+msgstr "رفوف صيدلية مليئة بمنتجات دوائية متنوعة"
+
+msgid "Pharmacist recording the stock level of medicines in a pharmacy store"
+msgstr "صيدلي بيسجل كميات الأدوية في مخزن الصيدلية"
+
+msgid "Careful hands holding a parcel of medications ready for delivery"
+msgstr "يدان تحملان شحنة أدوية جاهزة للتوصيل بعناية"
+
+msgid "Soul logo — a colorful heart surrounding a glowing sun"
+msgstr "شعار سول — قلب ملوّن يحيط بشمس متوهجة"
+
+msgid "Pharmacy customers"
+msgstr "عملاء الصيدليات"
+
+msgid "Products listed"
+msgstr "المنتجات المعروضة"
+
+msgid "Pharmacy"
+msgstr "الصيدلية"
+
+msgid "No orders yet. Share your selling page with pharmacies."
+msgstr "لسه مفيش طلبات. شارك صفحة البيع الخاصة بيك مع الصيدليات."
+
+msgid "Low stock"
+msgstr "مخزون منخفض"
+
+msgid "left"
+msgstr "متبقي"
+
+msgid "Restock"
+msgstr "إعادة تزويد المخزون"
+
+msgid "Nothing running low."
+msgstr "مفيش منتجات قربت تخلص."
+
+msgid "See your regular customers"
+msgstr "اعرض عملاءك المعتادين"
