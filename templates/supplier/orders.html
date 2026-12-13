@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Supplier orders — Soul{% endblock %}
+{% block content %}
+<h1>Orders</h1>
+<p class="subtitle">Orders from pharmacies buying from you.</p>
+
+<form class="toolbar" method="get">
+  <div class="field">
+    <label for="status">Status</label>
+    <select id="status" name="status" onchange="this.form.submit()">
+      <option value="">All statuses</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+
+<div class="card" style="padding:4px 16px">
+  {% if orders %}
+  <div class="table-wrap"><table>
+    <tr><th>Order</th><th>Pharmacy</th><th>Items</th><th>Status</th><th>Total</th><th></th></tr>
+    {% for order in orders %}
+      <tr>
+        <td><a href="{% url 'supplier_order_detail' order.pk %}">#{{ order.pk }}</a><br><small style="color:var(--muted)">{{ order.created_at|date:"M j, Y H:i" }}</small></td>
+        <td>{{ order.pharmacy.display_name }}{% if order.pharmacy.city %}<br><small style="color:var(--muted)">{{ order.pharmacy.city }}</small>{% endif %}</td>
+        <td>{{ order.items.count }}</td>
+        <td><span class="badge {{ order.status }}">{{ order.get_status_display }}</span></td>
+        <td>{{ order.total|floatformat:2 }}</td>
+        <td><a href="{% url 'supplier_order_detail' order.pk %}">Manage →</a></td>
+      </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+    <p class="empty">No orders{% if status_filter %} with this status{% endif %} yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

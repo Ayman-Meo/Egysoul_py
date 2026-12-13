@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Regular customers — Soul{% endblock %}
+{% block content %}
+<h1>Regular customers</h1>
+<p class="subtitle">Pharmacies ranked by how much they buy from you. “Regular” = 2+ completed orders.</p>
+
+<div class="card" style="padding:4px 16px">
+  {% if customers %}
+  <div class="table-wrap"><table>
+    <tr><th>Pharmacy</th><th>City</th><th>Phone</th><th>Orders</th><th>Total spent</th><th>Last order</th><th></th></tr>
+    {% for c in customers %}
+      <tr>
+        <td><strong>{{ c.display_name }}</strong></td>
+        <td>{{ c.city|default:"—" }}</td>
+        <td>{{ c.phone|default:"—" }}</td>
+        <td>{{ c.order_count }}</td>
+        <td>{{ c.total_spent|floatformat:2 }}</td>
+        <td>{{ c.last_order|date:"M j, Y"|default:"—" }}</td>
+        <td>{% if c.is_regular %}<span class="badge ok">Regular</span>{% else %}<span class="badge">New</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+    <p class="empty">No pharmacy has ordered from you yet.<br>
+    <a href="{% url 'supplier_search' %}">Search pharmacies online to find new customers →</a></p>
+  {% endif %}
+</div>
+{% endblock %}

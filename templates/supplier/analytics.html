@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Analysis — Soul{% endblock %}
+{% block content %}
+<h1>Analysis dashboard</h1>
+<p class="subtitle">Sales of {{ user.display_name }} across all pharmacies.</p>
+
+<div class="grid cols-4">
+  <div class="card"><div class="stat">{{ revenue|floatformat:2 }}</div><div class="stat-label">Total revenue</div></div>
+  <div class="card"><div class="stat">{{ units_sold }}</div><div class="stat-label">Units sold</div></div>
+  <div class="card"><div class="stat">{{ total_orders }}</div><div class="stat-label">Orders</div></div>
+  <div class="card"><div class="stat">{{ customers_count }}</div><div class="stat-label">Customers</div></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">Revenue — last 6 months</h3>
+  <div class="chart">
+    {% for row in chart %}
+      <div class="bar-wrap">
+        <div class="bar-value">{{ row.value|floatformat:0 }}</div>
+        <div class="bar" style="height: {{ row.percent }}%" title="{{ row.label }}: {{ row.value|floatformat:2 }}"></div>
+        <div class="bar-label">{{ row.label }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="grid cols-2">
+  <div class="card" style="padding:4px 16px">
+    <h3>Top products</h3>
+    {% if top_products %}
+    <div class="table-wrap"><table>
+      <tr><th>Product</th><th>Units sold</th><th>Revenue</th></tr>
+      {% for p in top_products %}
+        <tr><td>{{ p.name }}<br><small style="color:var(--muted)">per {{ p.unit }}</small></td><td>{{ p.units }}</td><td>{{ p.revenue|floatformat:2 }}</td></tr>
+      {% endfor %}
+    </table></div>
+    {% else %}<p class="empty">No sales yet.</p>{% endif %}
+  </div>
+  <div class="card" style="padding:4px 16px">
+    <h3>Orders by status</h3>
+    {% for row in status_rows %}
+      <p style="display:flex;justify-content:space-between;margin:8px 0">
+        <span class="badge {{ row.value }}">{{ row.label }}</span><strong>{{ row.count }}</strong>
+      </p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card" style="padding:4px 16px">
+  <h3>Top customers</h3>
+  {% if top_customers %}
+  <div class="table-wrap"><table>
+    <tr><th>Pharmacy</th><th>City</th><th>Orders</th><th>Total spent</th></tr>
+    {% for c in top_customers %}
+      <tr><td>{{ c.display_name }}</td><td>{{ c.city|default:"—" }}</td><td>{{ c.order_count }}</td><td>{{ c.total_spent|floatformat:2 }}</td></tr>
+    {% endfor %}
+  </table></div>
+  <p><a href="{% url 'supplier_customers' %}">All regular customers →</a></p>
+  {% else %}<p class="empty">No customers yet.</p>{% endif %}
+</div>
+{% endblock %}

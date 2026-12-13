@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Search pharmacies — Soul{% endblock %}
+{% block content %}
+<h1>Search pharmacies online</h1>
+<p class="subtitle">Find pharmacies on Soul — including ones that don't buy from you yet.</p>
+
+<form class="toolbar" method="get">
+  <div class="field">
+    <label for="q">Pharmacy name, city, username or email</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="e.g. Cairo, City Pharmacy…">
+  </div>
+  <button class="btn" type="submit">Search</button>
+  {% if q %}<a class="btn secondary" href="{% url 'supplier_search' %}">Clear</a>{% endif %}
+</form>
+
+<div class="card" style="padding:4px 16px">
+  {% if pharmacies %}
+  <div class="table-wrap"><table>
+    <tr><th>Pharmacy</th><th>City</th><th>Contact</th><th>Your orders with them</th><th>Total spent with you</th></tr>
+    {% for p in pharmacies %}
+      <tr>
+        <td><strong>{{ p.display_name }}</strong>{% if p.address %}<br><small style="color:var(--muted)">{{ p.address }}</small>{% endif %}</td>
+        <td>{{ p.city|default:"—" }}</td>
+        <td>{{ p.phone|default:"—" }}{% if p.email %}<br><small style="color:var(--muted)">{{ p.email }}</small>{% endif %}</td>
+        <td>{% if p.order_count %}{{ p.order_count }}{% else %}<span class="badge warn">Not a customer yet</span>{% endif %}</td>
+        <td>{{ p.total_spent|floatformat:2 }}</td>
+      </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+    <p class="empty">No pharmacies match “{{ q }}”.</p>
+  {% endif %}
+</div>
+{% endblock %}

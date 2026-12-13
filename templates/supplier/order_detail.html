@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.pk }} — Soul{% endblock %}
+{% block content %}
+<p><a href="{% url 'supplier_orders' %}">← All orders</a></p>
+<div class="page-head">
+  <div>
+    <h1>Order #{{ order.pk }}</h1>
+    <p class="subtitle">{{ order.pharmacy.display_name }} · {{ order.created_at|date:"M j, Y H:i" }}</p>
+  </div>
+  <span class="badge {{ order.status }}" style="font-size:.95rem;padding:6px 16px">{{ order.get_status_display }}</span>
+</div>
+
+<div class="grid cols-2">
+  <div class="card">
+    <h3 style="margin-top:0">Items</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>
+      {% for item in order.items.all %}
+        <tr>
+          <td>{{ item.product.name }}<br><small style="color:var(--muted)">per {{ item.product.unit }}</small></td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.unit_price|floatformat:2 }}</td>
+          <td>{{ item.line_total|floatformat:2 }}</td>
+        </tr>
+      {% endfor %}
+      <tr><td colspan="3" style="text-align:right;font-weight:700">Total</td><td><strong>{{ order.total|floatformat:2 }}</strong></td></tr>
+    </table></div>
+    {% if order.notes %}<p class="helptext">Pharmacy note: {{ order.notes }}</p>{% endif %}
+  </div>
+
+  <div>
+    <div class="card">
+      <h3 style="margin-top:0">Pharmacy</h3>
+      <p><strong>{{ order.pharmacy.display_name }}</strong><br>
+      {% if order.pharmacy.city %}{{ order.pharmacy.city }}<br>{% endif %}
+      {% if order.pharmacy.address %}{{ order.pharmacy.address }}<br>{% endif %}
+      {% if order.pharmacy.phone %}☎ {{ order.pharmacy.phone }}{% endif %}</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Update status</h3>
+      {% if allowed_statuses %}
+        <form method="post" action="{% url 'supplier_order_status' order.pk %}" class="inline-form" style="flex-wrap:wrap">
+          {% csrf_token %}
+          <select name="status" style="width:auto">
+            {% for value, label in allowed_statuses %}
+              <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn" type="submit">Update</button>
+        </form>
+        <p class="helptext">Flow: Pending → Confirmed → Shipped → Delivered (the pharmacy confirms receipt).</p>
+      {% else %}
+        <p class="helptext">This order is closed ({{ order.get_status_display }}) and can't change.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

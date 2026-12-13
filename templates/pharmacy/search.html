@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Search medicines — Soul{% endblock %}
+{% block content %}
+<h1>Search medicines online</h1>
+<p class="subtitle">Browse products from every supplier on Soul.</p>
+
+<form class="toolbar" method="get">
+  <div class="field">
+    <label for="q">Search</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Name, generic name, or supplier…">
+  </div>
+  <div class="field" style="flex:0 1 200px">
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      <option value="">All categories</option>
+      {% for value, label in categories %}
+        <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field" style="flex:0 1 220px">
+    <label for="supplier">Supplier</label>
+    <select id="supplier" name="supplier">
+      <option value="">All suppliers</option>
+      {% for s in suppliers %}
+        <option value="{{ s.pk }}" {% if supplier_id == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.display_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:26px">
+      <input type="checkbox" name="in_stock" value="1" {% if in_stock_only %}checked{% endif %} style="width:auto"> In stock only
+    </label>
+  </div>
+  <button class="btn" type="submit">Search</button>
+</form>
+
+{% if products %}
+<div class="grid cols-3">
+  {% for p in products %}
+    <div class="card" style="display:flex;flex-direction:column">
+      <h3 style="margin:0 0 4px"><a href="{% url 'pharmacy_product_detail' p.pk %}">{{ p.name }}</a></h3>
+      {% if p.generic_name %}<div style="color:var(--muted)">{{ p.generic_name }}</div>{% endif %}
+      <div style="color:var(--muted);font-size:.88rem">{{ p.get_category_display }} · {{ p.supplier.display_name }}{% if p.supplier.city %} · {{ p.supplier.city }}{% endif %}</div>
+      <div style="margin-top:12px">
+        <span style="font-size:1.35rem;font-weight:800">{{ p.price|floatformat:2 }}</span>
+        <span style="color:var(--muted)">/ {{ p.unit }}</span>
+      </div>
+      <div style="margin:8px 0 14px">
+        {% if p.stock == 0 %}<span class="badge out">Out of stock</span>
+        {% elif p.is_low_stock %}<span class="badge warn">Only {{ p.stock }} left</span>
+        {% else %}<span class="badge ok">{{ p.stock }} available</span>{% endif %}
+        {% if p.is_expired %}<span class="badge out">Expired</span>{% endif %}
+      </div>
+      <form method="post" action="{% url 'pharmacy_cart_add' p.pk %}" class="inline-form" style="margin-top:auto">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'pharmacy_search' %}{% if q %}?q={{ q }}{% endif %}">
+        <input type="number" name="quantity" value="1" min="1" max="{{ p.stock }}" {% if p.stock == 0 %}disabled{% endif %} aria-label="Quantity">
+        <button class="btn small" type="submit" {% if p.stock == 0 %}disabled{% endif %}>Add to cart</button>
+      </form>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card"><p class="empty">No medicines match your search. Try a different name, category or supplier.</p></div>
+{% endif %}
+{% endblock %}

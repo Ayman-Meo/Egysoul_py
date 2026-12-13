@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Inventory — Soul{% endblock %}
+{% block content %}
+<h1>Inventory</h1>
+<p class="subtitle">Your pharmacy's stock. Deliveries you confirm land here automatically; adjust quantities manually any time.</p>
+
+{% if low_stock %}
+  <div class="card" style="border-color:var(--warning)">
+    <strong style="color:var(--warning)">⚠ Low stock:</strong>
+    {% for item in low_stock %}{{ item.product.name }} ({{ item.quantity }} left){% if not forloop.last %}, {% endif %}{% endfor %}
+    — <a href="{% url 'pharmacy_search' %}">reorder now</a>
+  </div>
+{% endif %}
+
+<div class="card" style="padding:4px 16px">
+  {% if items %}
+  <div class="table-wrap"><table>
+    <tr><th>Product</th><th>Supplier</th><th>On hand</th><th>Reorder at</th><th>Adjust</th></tr>
+    {% for item in items %}
+      <tr>
+        <td><strong>{{ item.product.name }}</strong><br><small style="color:var(--muted)">{{ item.product.generic_name }}</small></td>
+        <td>{{ item.product.supplier.display_name }}</td>
+        <td>{% if item.needs_reorder %}<span class="badge warn">{{ item.quantity }}</span>{% else %}{{ item.quantity }}{% endif %}<br><small style="color:var(--muted)">per {{ item.product.unit }}</small></td>
+        <td>{{ item.reorder_level }}</td>
+        <td>
+          <form method="post" action="{% url 'pharmacy_inventory_adjust' item.pk %}" class="inline-form">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="{{ item.quantity }}" min="0" aria-label="Quantity on hand">
+            <input type="number" name="reorder_level" value="{{ item.reorder_level }}" min="0" aria-label="Reorder level" title="Reorder level">
+            <button class="btn secondary small" type="submit">Save</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+    <p class="empty">No stock yet. When a delivery arrives and you confirm receipt, it appears here.<br>
+    <a class="btn" href="{% url 'pharmacy_search' %}" style="margin-top:12px">Search medicines online</a></p>
+  {% endif %}
+</div>
+{% endblock %}

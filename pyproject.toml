@@ -1,0 +1,17 @@
+[project]
+name = "soul-v2"
+version = "0.1.0"
+description = "Soul — Django web app connecting pharmacies and medicine suppliers (role-based dashboards via is_pharmacy)"
+readme = "README.md"
+authors = [
+    { name = "Ayman Mohammed", email = "eng.ayman.meo@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "django>=6.1,<7.0",
+]
+
+# This is a Django application, not a distributable library: uv only
+# manages the virtualenv/dependencies, it does not build/install the project.
+[tool.uv]
+package = false

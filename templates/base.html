@@ -1,0 +1,147 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Soul securely connects pharmacies and medicine suppliers — search, order, and track every delivery in one place.">
+  <title>{% block title %}Soul — Pharmacy ↔ Supplier{% endblock %}</title>
+  <link rel="icon" href="{% static 'imag/logo-mark.jpg' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261213.3">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("soul-theme");
+      var theme = saved || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">{% trans "Skip to content" %}</a>
+<header class="topnav">
+  <div class="container">
+    <a class="logo" href="{% url 'core:landing' %}" aria-label="{% trans 'Soul — home' %}">
+      <img class="brand-logo" src="{% static 'imag/logo-mark.jpg' %}" alt="" width="256" height="256">
+      Soul
+    </a>
+    {% if user.is_authenticated %}
+      <span class="role-badge">{{ user.role_display }}</span>
+      <nav class="nav-links" aria-label="{% trans 'Dashboard' %}">
+        {% if user.is_pharmacy %}
+          <a href="{% url 'pharmacy_dashboard' %}">{% trans "Dashboard" %}</a>
+          <a href="{% url 'pharmacy_search' %}">{% trans "Search online" %}</a>
+          <a href="{% url 'pharmacy_orders' %}">{% trans "My orders" %}</a>
+          <a href="{% url 'pharmacy_inventory' %}">{% trans "Inventory" %}</a>
+          <a href="{% url 'pharmacy_cart' %}">{% trans "Cart" %} {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}</a>
+        {% else %}
+          <a href="{% url 'supplier_dashboard' %}">{% trans "Dashboard" %}</a>
+          <a href="{% url 'supplier_products' %}">{% trans "Selling page" %}</a>
+          <a href="{% url 'supplier_orders' %}">{% trans "Orders" %}</a>
+          <a href="{% url 'supplier_analytics' %}">{% trans "Analysis" %}</a>
+          <a href="{% url 'supplier_customers' %}">{% trans "Regular customers" %}</a>
+          <a href="{% url 'supplier_search' %}">{% trans "Search online" %}</a>
+        {% endif %}
+        <span style="color:var(--muted);font-weight:600">{{ user.display_name }}</span>
+        <form method="post" action="{% url 'accounts:logout' %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" class="linklike">{% trans "Sign out" %}</button>
+        </form>
+      </nav>
+    {% else %}
+      <nav class="nav-links" aria-label="{% trans 'Account' %}">
+        <a href="{% url 'core:landing' %}#about">{% trans "About us" %}</a>
+        <a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
+        <a href="{% url 'accounts:signup' %}?role=pharmacy">{% trans "Join as a pharmacy" %}</a>
+        <a class="btn small" href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a supplier" %}</a>
+      </nav>
+    {% endif %}
+    <form class="language-switch" method="post" action="{% url 'set_language' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <label class="visually-hidden" for="language-select">{% trans "Language" %}</label>
+      <select id="language-select" name="language" aria-label="{% trans 'Language' %}">
+        <option value="en" {% if LANGUAGE_CODE == "en" %}selected{% endif %}>English</option>
+        <option value="ar" {% if LANGUAGE_CODE == "ar" %}selected{% endif %}>العربية</option>
+      </select>
+      <button class="btn small" type="submit">{% trans "Change" %}</button>
+    </form>
+    <button class="theme-toggle" id="theme-toggle" type="button"
+            aria-label="{% trans 'Switch to dark mode' %}" title="{% trans 'Switch to dark mode' %}"
+            data-label-dark="{% trans 'Switch to dark mode' %}" data-label-light="{% trans 'Switch to light mode' %}">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="container">
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+
+<main class="container" id="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="{% url 'core:landing' %}">
+          <img class="brand-logo" src="{% static 'imag/logo-mark.jpg' %}" alt="" width="256" height="256">
+          Soul
+        </a>
+        <p>{% trans "Connecting pharmacies and medicine suppliers — so the right medicines reach the right shelves, safely." %}</p>
+      </div>
+      <nav class="footer-col" aria-label="{% trans 'Explore' %}">
+        <h4>{% trans "Explore" %}</h4>
+        <ul>
+          {% if user.is_authenticated %}
+            {% if user.is_pharmacy %}
+              <li><a href="{% url 'pharmacy_dashboard' %}">{% trans "Pharmacy dashboard" %}</a></li>
+              <li><a href="{% url 'pharmacy_search' %}">{% trans "Search online" %}</a></li>
+              <li><a href="{% url 'pharmacy_orders' %}">{% trans "My orders" %}</a></li>
+              <li><a href="{% url 'pharmacy_inventory' %}">{% trans "Inventory" %}</a></li>
+            {% else %}
+              <li><a href="{% url 'supplier_dashboard' %}">{% trans "Supplier dashboard" %}</a></li>
+              <li><a href="{% url 'supplier_products' %}">{% trans "Selling page" %}</a></li>
+              <li><a href="{% url 'supplier_orders' %}">{% trans "Orders" %}</a></li>
+              <li><a href="{% url 'supplier_analytics' %}">{% trans "Analysis" %}</a></li>
+            {% endif %}
+          {% else %}
+            <li><a href="{% url 'core:landing' %}#about">{% trans "About us" %}</a></li>
+            <li><a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></li>
+            <li><a href="{% url 'accounts:signup' %}?role=pharmacy">{% trans "Join as a pharmacy" %}</a></li>
+            <li><a href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a supplier" %}</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>{% trans "Safe by design" %}</h4>
+        <ul>
+          <li class="trust-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg>{% trans "Secure sign-in and password rules" %}</li>
+          <li class="trust-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>{% trans "Role-based access for every account" %}</li>
+          <li class="trust-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.8-5"/></svg>{% trans "Stock validated at checkout" %}</li>
+          <li class="trust-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>{% trans "Tracked from order to delivery" %}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year-now">2026</span> Soul. {% trans "All rights reserved." %}</span>
+      <span>{% trans "Made for pharmacies and suppliers — handled with care." %}</span>
+    </div>
+  </div>
+</footer>
+<script src="{% static 'js/main.js' %}?v=20261213.1"></script>
+</body>
+</html>

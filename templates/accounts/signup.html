@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Sign up — Soul" %}{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+  {% if request.GET.role == "supplier" %}
+    <h1>{% trans "Join as a supplier" %}</h1>
+    <p class="subtitle">{% trans "Create your supplier account and start managing your catalogue and orders." %}</p>
+  {% else %}
+    <h1>{% trans "Join as a pharmacy" %}</h1>
+    <p class="subtitle">{% trans "Create your pharmacy account and start searching, ordering, and tracking medicines." %}</p>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% if request.GET.role == "supplier" %}
+      <input type="hidden" name="role" value="supplier">
+    {% else %}
+      <input type="hidden" name="role" value="pharmacy">
+    {% endif %}
+    {{ form.role.errors }}
+
+    <label for="{{ form.username.id_for_label }}">{% trans "Username" %} *</label>
+    {{ form.username }}{{ form.username.errors }}
+    {% if form.username.helptext %}<p class="helptext">{{ form.username.helptext }}</p>{% endif %}
+
+    <label for="{{ form.password1.id_for_label }}">{% trans "Password" %} *</label>
+    {{ form.password1 }}{{ form.password1.errors }}
+    {% if form.password1.helptext %}<p class="helptext">{{ form.password1.helptext }}</p>{% endif %}
+
+    <label for="{{ form.password2.id_for_label }}">{% trans "Confirm password" %} *</label>
+    {{ form.password2 }}{{ form.password2.errors }}
+
+    <label for="{{ form.business_name.id_for_label }}">{{ form.business_name.label }}</label>
+    {{ form.business_name }}{{ form.business_name.errors }}
+    {% if form.business_name.helptext %}<p class="helptext">{{ form.business_name.helptext }}</p>{% endif %}
+
+    <label for="{{ form.email.id_for_label }}">{% trans "Email" %}</label>
+    {{ form.email }}{{ form.email.errors }}
+    <label for="{{ form.phone.id_for_label }}">{% trans "Phone" %}</label>
+    {{ form.phone }}{{ form.phone.errors }}
+    <label for="{{ form.city.id_for_label }}">{% trans "City" %}</label>
+    {{ form.city }}{{ form.city.errors }}
+    <label for="{{ form.address.id_for_label }}">{% trans "Address" %}</label>
+    {{ form.address }}{{ form.address.errors }}
+
+    <button class="btn" type="submit">{% trans "Sign up and go to my dashboard" %}</button>
+  </form>
+  <p class="auth-switch">{% trans "Already have an account?" %} <a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></p>
+  <ul class="auth-trust">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>{% trans "Your role decides your dashboard — and only your role's pages open to you." %}</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{% trans "Protected by strong password rules from the start." %}</li>
+  </ul>
+</div>
+{% endblock %}

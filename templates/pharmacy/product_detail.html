@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Soul{% endblock %}
+{% block content %}
+<p><a href="{% url 'pharmacy_search' %}">← Search medicines</a></p>
+<div class="card" style="max-width:720px">
+  <h1 style="margin-top:0">{{ product.name }}</h1>
+  {% if product.generic_name %}<p class="subtitle">Generic: {{ product.generic_name }}</p>{% endif %}
+  <p>
+    <span class="badge">{{ product.get_category_display }}</span>
+    {% if product.stock == 0 %}<span class="badge out">Out of stock</span>
+    {% elif product.is_low_stock %}<span class="badge warn">Only {{ product.stock }} left</span>
+    {% else %}<span class="badge ok">{{ product.stock }} available</span>{% endif %}
+  </p>
+  <p><strong style="font-size:1.5rem">{{ product.price|floatformat:2 }}</strong> <span style="color:var(--muted)">per {{ product.unit }}</span></p>
+  {% if product.description %}<p>{{ product.description }}</p>{% endif %}
+  <p style="color:var(--muted)">
+    Supplier: <strong style="color:var(--text)">{{ product.supplier.display_name }}</strong>
+    {% if product.supplier.city %}· {{ product.supplier.city }}{% endif %}
+    {% if product.supplier.phone %}· ☎ {{ product.supplier.phone }}{% endif %}<br>
+    {% if product.expiry_date %}Expiry: {{ product.expiry_date|date:"F Y" }}{% endif %}
+  </p>
+  <form method="post" action="{% url 'pharmacy_cart_add' product.pk %}" class="inline-form" style="margin-top:14px">
+    {% csrf_token %}
+    <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" {% if product.stock == 0 %}disabled{% endif %}>
+    <button class="btn" type="submit" {% if product.stock == 0 %}disabled{% endif %}>Add to cart</button>
+  </form>
+</div>
+{% endblock %}

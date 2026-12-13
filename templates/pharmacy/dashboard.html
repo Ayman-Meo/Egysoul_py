@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Pharmacy dashboard — Soul" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Pharmacy dashboard" %}</h1>
+    <p class="subtitle">{% trans "Welcome," %} {{ user.display_name }}. {% trans "Your stock and orders at a glance." %}</p>
+  </div>
+  <a class="btn" href="{% url 'pharmacy_search' %}">{% trans "Search medicines online" %}</a>
+</div>
+
+<div class="grid cols-4">
+  <div class="card"><div class="stat">{{ inventory_count }}</div><div class="stat-label">{% trans "Products in stock" %}</div></div>
+  <div class="card"><div class="stat">{{ pending_orders }}</div><div class="stat-label">{% trans "Pending orders" %}</div></div>
+  <div class="card"><div class="stat">{{ total_spent|floatformat:2 }}</div><div class="stat-label">{% trans "Total spent" %}</div></div>
+  <div class="card"><div class="stat">{{ stats.suppliers }}</div><div class="stat-label">{% trans "Suppliers used" %}</div></div>
+</div>
+
+<div class="grid cols-2">
+  <div class="card">
+    <h3 style="margin-top:0">{% trans "Needs reorder" %}</h3>
+    {% if low_stock %}
+      <div class="table-wrap"><table>
+        <tr><th>{% trans "Product" %}</th><th>{% trans "On hand" %}</th><th>{% trans "Reorder at" %}</th></tr>
+        {% for item in low_stock %}
+          <tr><td>{{ item.product.name }}</td><td><span class="badge warn">{{ item.quantity }}</span></td><td>{{ item.reorder_level }}</td></tr>
+        {% endfor %}
+      </table></div>
+      <p><a href="{% url 'pharmacy_inventory' %}">{% trans "Manage inventory" %} →</a></p>
+    {% else %}
+      <p class="empty">{% trans "Nothing low right now." %} 🎉</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">{% trans "Recent orders" %}</h3>
+    {% if recent_orders %}
+      <div class="table-wrap"><table>
+        <tr><th>{% trans "Order" %}</th><th>{% trans "Supplier" %}</th><th>{% trans "Status" %}</th><th>{% trans "Total" %}</th></tr>
+        {% for order in recent_orders %}
+          <tr>
+            <td><a href="{% url 'pharmacy_order_detail' order.pk %}">#{{ order.pk }}</a><br><small style="color:var(--muted)">{{ order.created_at|date:"M j, Y" }}</small></td>
+            <td>{{ order.supplier.display_name }}</td>
+            <td><span class="badge {{ order.status }}">{{ order.get_status_display }}</span></td>
+            <td>{{ order.total|floatformat:2 }}</td>
+          </tr>
+        {% endfor %}
+      </table></div>
+      <p><a href="{% url 'pharmacy_orders' %}">{% trans "View all orders" %} →</a></p>
+    {% else %}
+      <p class="empty">{% trans "No orders yet." %}<br><a href="{% url 'pharmacy_search' %}">{% trans "Search medicines online" %} →</a></p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

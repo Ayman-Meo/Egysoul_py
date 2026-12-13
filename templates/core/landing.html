@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Soul — Pharmacies and Suppliers" %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> {% trans "Pharmacies and suppliers · One secure home" %}</p>
+      <h1>{% trans "Medicine supply you can" %} <span class="grad">{% trans "trust" %}</span>,<br>{% trans "from supplier to shelf." %}</h1>
+      <p class="lede">{% trans "Soul connects pharmacies with medicine suppliers in one safe place: search, order, and follow every delivery — from the first click to the pharmacy shelf." %}</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'accounts:signup' %}?role=pharmacy">{% trans "Join as a pharmacy" %}</a>
+        <a class="btn secondary" href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a supplier" %}</a>
+        <a class="btn secondary" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
+      </div>
+      <div class="hero-trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{% trans "Secure accounts" %}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>{% trans "Role-based access" %}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.8-5"/></svg>{% trans "Stock checked at checkout" %}</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <picture>
+          <source srcset="{% static 'imag/pharmacist-holding-medicine-box-capsule-pack-pharmacy-drugstore.avif' %}" type="image/avif">
+          <img src="{% static 'imag/female_pharmacy.jpg' %}" width="612" height="407"
+               alt="{% trans 'Pharmacist holding a medicine box and capsule pack in a pharmacy' %}" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="float-chip chip-ok" aria-hidden="true">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.8-5"/></svg></span>
+        <span>{% trans "Order confirmed" %}<small>{% trans "Your supplier is preparing it" %}</small></span>
+      </div>
+      <div class="float-chip chip-delivery" aria-hidden="true">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
+        <span>{% trans "Tracked to your door" %}<small>{% trans "Pending → shipped → delivered" %}</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="{% trans 'Why you can feel safe on Soul' %}">
+  <div class="trust-strip">
+    <div class="trust-card">
+      <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+      <h3>{% trans "Protected accounts" %}</h3>
+      <p>{% trans "Secure sign-in with strong password rules — your business account stays yours." %}</p>
+    </div>
+    <div class="trust-card">
+      <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+      <h3>{% trans "Right people, right pages" %}</h3>
+      <p>{% trans "Pharmacies and suppliers each see only their own side — role-based access on every page." %}</p>
+    </div>
+    <div class="trust-card">
+      <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
+      <h3>{% trans "No surprises at checkout" %}</h3>
+      <p>{% trans "Stock is validated before your order is placed, so you never order what isn't there." %}</p>
+    </div>
+    <div class="trust-card">
+      <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <h3>{% trans "A clear order journey" %}</h3>
+      <p>{% trans "Every order moves Pending → Confirmed → Shipped → Delivered — nothing happens in the dark." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="{% trans 'How Soul works' %}">
+  <div class="section-head">
+    <h2>{% trans "How it works" %}</h2>
+    <p>{% trans "Three simple steps — whether you keep the shelves full or supply them." %}</p>
+  </div>
+  <div class="steps">
+    <div class="step-card">
+      <span class="step-num">1</span>
+      <h3>{% trans "Choose your side" %}</h3>
+      <p>{% trans "Join as a" %} <strong>{% trans "pharmacy" %}</strong> {% trans "or a" %} <strong>{% trans "supplier" %}</strong>. {% trans "We place you on the dashboard built for your role." %}</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">2</span>
+      <h3>{% trans "Search, list and order" %}</h3>
+      <p>{% trans "Pharmacies search every supplier's medicines online; suppliers publish their catalogue on their selling page." %}</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">3</span>
+      <h3>{% trans "Track and restock" %}</h3>
+      <p>{% trans "Follow each order to delivery, confirm receipt, and watch your inventory update — with low-stock alerts on hand." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="{% trans 'For pharmacies and suppliers' %}">
+  <div class="section-head">
+    <h2>{% trans "Built for both sides of the counter" %}</h2>
+    <p>{% trans "One platform, two tailored experiences — each kept safely separate." %}</p>
+  </div>
+  <div class="grid cols-2">
+    <div class="card role-card">
+      <div class="card-media">
+        <img src="{% static 'imag/female_pharmacy_check_medicine_stock.jpg' %}" width="540" height="360" loading="lazy"
+             alt="{% trans 'Pharmacist checking medicine stock in a pharmacy' %}">
+      </div>
+      <div class="card-body">
+        <h3>{% trans "For pharmacies" %}</h3>
+        <ul class="check-list">
+          <li>{% trans "Search medicines from all suppliers, online, in one place" %}</li>
+          <li>{% trans "Cart and checkout — one order per supplier, stock validated" %}</li>
+          <li>{% trans "Track orders and confirm deliveries when they arrive" %}</li>
+          <li>{% trans "Inventory with reorder levels and low-stock alerts" %}</li>
+        </ul>
+        <a class="btn secondary" href="{% url 'accounts:signup' %}?role=pharmacy">{% trans "Join as a pharmacy" %}</a>
+      </div>
+    </div>
+    <div class="card role-card">
+      <div class="card-media">
+        <img src="{% static 'imag/male_pharmacy.jpg' %}" width="640" height="427" loading="lazy"
+             alt="{% trans 'Pharmacist standing in a well-stocked pharmacy' %}">
+      </div>
+      <div class="card-body">
+        <h3>{% trans "For suppliers" %}</h3>
+        <ul class="check-list">
+          <li>{% trans "Your own selling page — manage your product catalogue" %}</li>
+          <li>{% trans "Confirm → ship → deliver, one clear step at a time" %}</li>
+          <li>{% trans "Analysis dashboard: revenue, top products and trends" %}</li>
+          <li>{% trans "Find pharmacies online and follow your regular customers" %}</li>
+        </ul>
+        <a class="btn secondary" href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a supplier" %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="{% trans 'From shelf to doorstep' %}">
+  <div class="section-head">
+    <h2>{% trans "Care you can see, from shelf to doorstep" %}</h2>
+    <p>{% trans "The everyday moments Soul keeps organised — so patients are never left waiting." %}</p>
+  </div>
+  <div class="grid cols-3">
+    <div class="card showcase-card">
+      <div class="card-media">
+        <img src="{% static 'imag/medicine_image.jpg' %}" width="612" height="408" loading="lazy"
+             alt="{% trans 'Pharmacy shelves stocked with various medicinal products' %}">
+      </div>
+      <div class="card-body">
+        <h3>{% trans "Fuller shelves, fewer surprises" %}</h3>
+        <p>{% trans "Search every supplier at once and reorder before stock runs low." %}</p>
+      </div>
+    </div>
+    <div class="card showcase-card">
+      <div class="card-media">
+        <img src="{% static 'imag/female_pharmacy.jpg' %}" width="612" height="407" loading="lazy"
+             alt="{% trans 'Pharmacist recording the stock level of medicines in a pharmacy store' %}">
+      </div>
+      <div class="card-body">
+        <h3>{% trans "Know exactly what you have" %}</h3>
+        <p>{% trans "Live inventory counts and reorder alerts keep your shelves honest." %}</p>
+      </div>
+    </div>
+    <div class="card showcase-card">
+      <div class="card-media">
+        <img src="{% static 'imag/delivery-worker-hands-holding-medications-parcel.jpg' %}" width="540" height="360" loading="lazy"
+             alt="{% trans 'Careful hands holding a parcel of medications ready for delivery' %}">
+      </div>
+      <div class="card-body">
+        <h3>{% trans "Handled with care, every delivery" %}</h3>
+        <p>{% trans "Each order is tracked from confirmation to the moment it reaches your door." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" aria-label="{% trans 'About us' %}">
+  <div class="about-grid">
+    <div class="about-media">
+      <img src="{% static 'imag/logo-mark.jpg' %}" width="256" height="256" loading="lazy"
+           alt="{% trans 'Soul logo — a white bird with wings spread wide, rising toward the sun' %}">
+    </div>
+    <div class="about-copy">
+      <h2>{% trans "About us" %}</h2>
+      <p>{% trans "Soul" %} ({% trans "working title" %} <strong>Tawreed — توريد</strong>) {% trans "is built by" %}
+        <strong>{% trans "The East" %}</strong>, {% trans "a computer science student team. We started from a simple frustration: independent pharmacies buy from many wholesalers and distributors, often by phone and WhatsApp — and it is slow to find out who has an item today, on what terms, and to keep a clean record of orders." %}</p>
+      <p>{% trans "Our answer is deliberately small and practical: a lightweight tool where a pharmacy sees current offers from" %}
+        <strong>{% trans "the distributors it already trusts" %}</strong> {% trans "and sends structured orders in seconds, while distributors keep their own prices, credit terms, and delivery. In version 1 we do not handle payments, financing, or logistics — just clearer, calmer ordering for both sides." %}</p>
+      <ul class="check-list">
+        <li>{% trans "Built for Egypt's independent pharmacies and small–mid-size wholesalers and distributors" %}</li>
+        <li>{% trans "Role-based dashboards — search and order with inventory for pharmacies; selling page, analytics and order tracking for distributors" %}</li>
+        <li>{% trans "A student-team MVP, planned for testing with a small pilot of real pharmacies and distributors" %}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="cta-band">
+    <h2>{% trans "Ready to feel safe about your supply?" %}</h2>
+    <p>{% trans "Join Soul today and keep your medicines moving with confidence." %}</p>
+    <div class="actions">
+      <a class="btn light" href="{% url 'accounts:signup' %}?role=pharmacy">{% trans "Join as a pharmacy" %}</a>
+      <a class="btn light" href="{% url 'accounts:signup' %}?role=supplier">{% trans "Join as a supplier" %}</a>
+      <a class="btn secondary" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

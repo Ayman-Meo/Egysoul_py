@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Checkout — Soul{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<p class="subtitle">Review your orders — one order per supplier will be created.</p>
+
+{% if groups %}
+  {% for group in groups %}
+    <div class="card" style="padding:4px 16px">
+      <h3>Order from {{ group.supplier.display_name }}</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>
+        {% for line in group.lines %}
+          <tr><td>{{ line.product.name }}</td><td>{{ line.quantity }}</td><td>{{ line.product.price|floatformat:2 }}</td><td>{{ line.line_total|floatformat:2 }}</td></tr>
+        {% endfor %}
+        <tr><td colspan="3" style="text-align:right;font-weight:700">Subtotal</td><td><strong>{{ group.subtotal|floatformat:2 }}</strong></td></tr>
+      </table></div>
+    </div>
+  {% endfor %}
+
+  <form method="post" class="card">
+    {% csrf_token %}
+    <label for="notes">Note for the supplier (optional)</label>
+    <textarea id="notes" name="notes" rows="3" placeholder="Delivery instructions, preferred time…"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:12px">
+      <span style="font-size:1.15rem">Total: <strong>{{ cart_total|floatformat:2 }}</strong></span>
+      <span>
+        <a class="btn secondary" href="{% url 'pharmacy_cart' %}">Back to cart</a>
+        <button class="btn" type="submit">Place order(s)</button>
+      </span>
+    </div>
+  </form>
+{% else %}
+  <div class="card"><p class="empty">Your cart is empty.</p></div>
+{% endif %}
+{% endblock %}

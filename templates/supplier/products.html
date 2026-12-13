@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Selling page — Soul{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Selling page</h1>
+    <p class="subtitle">{{ active }} active · {{ low_stock }} low stock · {{ out_of_stock }} out of stock</p>
+  </div>
+  <a class="btn" href="{% url 'supplier_product_create' %}">+ Add product</a>
+</div>
+
+<form class="toolbar" method="get">
+  <div class="field">
+    <label for="q">Search your products</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Name or generic name…">
+  </div>
+  <button class="btn secondary" type="submit">Search</button>
+  {% if q %}<a class="btn secondary" href="{% url 'supplier_products' %}">Clear</a>{% endif %}
+</form>
+
+<div class="card" style="padding:4px 16px">
+  {% if products %}
+  <div class="table-wrap"><table>
+    <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Expiry</th><th>Status</th><th></th></tr>
+    {% for p in products %}
+      <tr>
+        <td><strong>{{ p.name }}</strong>{% if p.generic_name %}<br><small style="color:var(--muted)">{{ p.generic_name }}</small>{% endif %}</td>
+        <td>{{ p.get_category_display }}</td>
+        <td>{{ p.price|floatformat:2 }} <small style="color:var(--muted)">/ {{ p.unit }}</small></td>
+        <td>
+          {% if p.stock == 0 %}<span class="badge out">Out of stock</span>
+          {% elif p.is_low_stock %}<span class="badge warn">{{ p.stock }}</span>
+          {% else %}{{ p.stock }}{% endif %}
+        </td>
+        <td>{% if p.expiry_date %}{{ p.expiry_date|date:"M Y" }}{% if p.is_expired %} <span class="badge out">Expired</span>{% endif %}{% else %}—{% endif %}</td>
+        <td>{% if p.is_active %}<span class="badge ok">Active</span>{% else %}<span class="badge">Hidden</span>{% endif %}</td>
+        <td style="white-space:nowrap">
+          <a href="{% url 'supplier_product_update' p.pk %}">Edit</a> ·
+          <a href="{% url 'supplier_product_delete' p.pk %}" style="color:var(--danger)">Delete</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+    <p class="empty">No products{% if q %} match “{{ q }}”{% endif %} yet.<br><a class="btn" href="{% url 'supplier_product_create' %}" style="margin-top:12px">Add your first product</a></p>
+  {% endif %}
+</div>
+{% endblock %}
