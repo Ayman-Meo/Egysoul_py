@@ -930,6 +930,15 @@ html[data-theme="dark"] .nav-links a.btn {
   color: #102a25;
 }
 
+html[data-theme="dark"] .nav-links a.btn:hover,
+html[data-theme="dark"] .nav-links a.btn.active,
+html[data-theme="dark"] .nav-links a.btn:focus-visible {
+  background: #edf6f2;
+  color: #102a25;
+  border-color: transparent;
+  text-decoration: none;
+}
+
 html[data-theme="dark"] .role-badge,
 html[data-theme="dark"] .eyebrow,
 html[data-theme="dark"] .trust-card .t-icon,
@@ -981,6 +990,7 @@ html[data-theme="dark"] .cta-band .btn.secondary {
 html[data-theme="dark"] .btn.secondary:hover {
   background: var(--surface-2);
   border-color: var(--accent);
+  color: var(--text);
 }
 
 html[data-theme="dark"] .btn.light {
@@ -989,10 +999,35 @@ html[data-theme="dark"] .btn.light {
 
 html[data-theme="dark"] .btn.light:hover {
   background: #edf6f2;
+  color: #102a25;
 }
 
 html[data-theme="dark"] .btn:not(.secondary):not(.light):not(.danger) {
   color: #102a25;
+}
+
+html[data-theme="dark"] .cta-band .btn.light,
+html[data-theme="dark"] .cta-band .btn.secondary {
+  background: #edf6f2;
+  border-color: #edf6f2;
+  color: #102a25;
+}
+
+html[data-theme="dark"] .cta-band .btn.light:hover,
+html[data-theme="dark"] .cta-band .btn.secondary:hover,
+html[data-theme="dark"] .cta-band .btn.light:focus-visible,
+html[data-theme="dark"] .cta-band .btn.secondary:focus-visible {
+  background: #ccebdd;
+  border-color: #ccebdd;
+  color: #102a25;
+}
+
+html[data-theme="dark"] .stat {
+  color: var(--accent-bright);
+}
+
+html[data-theme="dark"] .stat-label {
+  color: var(--muted);
 }
 
 html[data-theme="dark"] input,

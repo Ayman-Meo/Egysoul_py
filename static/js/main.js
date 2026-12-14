@@ -10,7 +10,16 @@ document.querySelectorAll("form[data-confirm]").forEach(function (form) {
 // Highlight the nav link for the current page.
 document.querySelectorAll(".nav-links a[href]").forEach(function (link) {
   var href = link.getAttribute("href");
-  if (href && new URL(href, window.location.href).pathname === window.location.pathname) {
+  if (!href) return;
+
+  var target = new URL(href, window.location.href);
+  var current = new URL(window.location.href);
+  var matchesCurrentPage = target.pathname === current.pathname &&
+    Array.from(target.searchParams).every(function (entry) {
+      return current.searchParams.get(entry[0]) === entry[1];
+    });
+
+  if (matchesCurrentPage) {
     link.classList.add("active");
     link.setAttribute("aria-current", "page");
   }

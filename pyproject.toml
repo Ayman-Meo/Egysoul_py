@@ -9,6 +9,8 @@ authors = [
 requires-python = ">=3.15"
 dependencies = [
     "django>=6.1,<7.0",
+    "gunicorn>=23,<24",
+    "whitenoise>=6.9,<7",
 ]
 
 # This is a Django application, not a distributable library: uv only

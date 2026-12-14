@@ -1,14 +1,11 @@
-"""Create demo supplier/pharmacy accounts with sample products and orders.
-
-Usage:  python manage.py seed_demo
-Idempotent: running it again reuses the same accounts/products.
-Demo passwords (local dev only):  demo12345
-"""
+"""Create local demo supplier/pharmacy accounts, products, and orders."""
 
 from decimal import Decimal
 
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
+from django.utils.crypto import get_random_string
 
 from apps.accounts.models import User
 from apps.catalog.models import Category, InventoryItem, Product
@@ -26,24 +23,46 @@ PRODUCTS = [
 
 
 def _user(username, email, business, city, is_pharmacy):
-    user, created = User.objects.get_or_create(
+    user, _ = User.objects.get_or_create(
         username=username,
         defaults={"email": email, "business_name": business, "city": city, "is_pharmacy": is_pharmacy},
     )
-    if created:
-        user.set_password("demo12345")
-        user.save()
-    return user
+    password = get_random_string(32)
+    user.set_password(password)
+    user.is_active = True
+    user.save(update_fields=["password", "is_active"])
+    return user, password
 
 
 class Command(BaseCommand):
-    help = "Seed demo supplier/pharmacy accounts, products and orders."
+    help = "Seed local demo accounts, products, and orders with random passwords."
 
     def handle(self, *args, **options):
-        supplier = _user("supplier_demo", "supplier@demo.test", "MediSupply Co.", "Cairo", False)
-        supplier2 = _user("supplier2_demo", "supplier2@demo.test", "PharmaWest Ltd.", "Alexandria", False)
-        pharmacy = _user("pharmacy_demo", "pharmacy@demo.test", "City Pharmacy", "Cairo", True)
-        pharmacy2 = _user("pharmacy2_demo", "pharmacy2@demo.test", "Green Cross Pharmacy", "Giza", True)
+        if settings.DEPLOYMENT_MODE != "development" or not settings.DEBUG:
+            raise CommandError(
+                "seed_demo is available only in development mode with DEBUG enabled."
+            )
+
+        supplier, supplier_password = _user(
+            "supplier_demo", "supplier@demo.test", "MediSupply Co.", "Cairo", False
+        )
+        supplier2, supplier2_password = _user(
+            "supplier2_demo",
+            "supplier2@demo.test",
+            "PharmaWest Ltd.",
+            "Alexandria",
+            False,
+        )
+        pharmacy, pharmacy_password = _user(
+            "pharmacy_demo", "pharmacy@demo.test", "City Pharmacy", "Cairo", True
+        )
+        pharmacy2, pharmacy2_password = _user(
+            "pharmacy2_demo",
+            "pharmacy2@demo.test",
+            "Green Cross Pharmacy",
+            "Giza",
+            True,
+        )
 
         for name, generic, category, unit, price, stock in PRODUCTS:
             Product.objects.get_or_create(
@@ -99,5 +118,11 @@ class Command(BaseCommand):
             )
 
         self.stdout.write(self.style.SUCCESS("Demo data ready:"))
-        self.stdout.write("  Supplier : supplier_demo / demo12345  (supplier2_demo for a second supplier)")
-        self.stdout.write("  Pharmacy : pharmacy_demo / demo12345  (pharmacy2_demo for a second pharmacy)")
+        self.stdout.write("Local-only credentials (regenerated each time this command runs):")
+        for username, password in [
+            ("supplier_demo", supplier_password),
+            ("supplier2_demo", supplier2_password),
+            ("pharmacy_demo", pharmacy_password),
+            ("pharmacy2_demo", pharmacy2_password),
+        ]:
+            self.stdout.write(f"  {username}: {password}")

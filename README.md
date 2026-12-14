@@ -238,24 +238,83 @@ uv run python manage.py runserver
 
 Then open <http://127.0.0.1:8000/>.
 
-The current Cloudflare tunnel origin is trusted for language-switch POSTs. If
-the tunnel URL changes, set `DJANGO_CSRF_TRUSTED_ORIGINS` to its exact HTTPS
-origin before starting Django, for example:
+## Public presentation with Cloudflare Quick Tunnel
+
+The default `development` mode only allows local hosts and does not trust
+forwarded headers. To publish a presentation, install `uv` and
+[`cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/),
+then run this single command:
 
 ```bash
-export DJANGO_CSRF_TRUSTED_ORIGINS=https://your-new-name.trycloudflare.com
+bash scripts/publish-cloudflare-quick-tunnel.sh
 ```
 
-### Demo accounts (local dev only)
+The script selects `cloudflare_quick_tunnel` mode, creates a stable private
+secret key outside the repository on first run (or uses `DJANGO_SECRET_KEY` if
+you provide one), applies migrations, collects static files, starts Gunicorn
+on loopback, and launches `cloudflared`. Open the generated
+`https://<generated-name>.trycloudflare.com` URL printed by `cloudflared`.
+Each new Quick Tunnel URL is accepted automatically. Press Ctrl+C to stop the
+server and tunnel. The mode trusts Cloudflare's overwritten
+`X-Forwarded-Proto` value for HTTPS detection, sends secure cookies and a
+one-year HSTS policy, and never exposes the Django origin beyond loopback.
 
-| Role     | Username         | Password   |
-|----------|------------------|------------|
-| Pharmacy | `pharmacy_demo`  | `demo12345`|
-| Pharmacy | `pharmacy2_demo` | `demo12345`|
-| Supplier | `supplier_demo`  | `demo12345`|
-| Supplier | `supplier2_demo` | `demo12345`|
+Optional environment variables:
 
-Or just use **Sign up** on the landing page and pick a role.
+| Variable | Purpose |
+| --- | --- |
+| `DJANGO_DEPLOYMENT_MODE` | `development` (default), `cloudflare_quick_tunnel`, or `production`. |
+| `DJANGO_SECRET_KEY` | Required outside development; generate a private key and keep it out of source control. |
+| `DJANGO_ALLOWED_HOSTS` | Comma-separated hostnames. Quick Tunnel mode adds `.trycloudflare.com`; production requires this variable. Do not use `*`. |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | Optional comma-separated, scheme-qualified origins (for example `https://app.example.com`). Quick Tunnel mode adds `https://*.trycloudflare.com`. |
+| `DJANGO_TRUST_X_FORWARDED_PROTO` | Whether Django trusts `X-Forwarded-Proto`. Defaults on only for Quick Tunnel mode; only enable when the proxy overwrites/sanitizes the header and the origin is not directly reachable by untrusted clients. |
+| `DJANGO_DEBUG` | Development only; non-development modes reject `True`. |
+
+Quick Tunnel is intended for temporary presentations, not as a production
+hosting service. It has no stable hostname or availability guarantee, and the
+wildcard necessarily trusts origins from every `trycloudflare.com` subdomain.
+CSRF tokens and host validation remain enabled, but the wider origin trust
+surface is a limitation; do not use this mode for sensitive accounts or
+long-term hosting. This project has no media uploads; deploy collected static
+files using a production web server/CDN. It currently uses SQLite, which is
+appropriate only for a small single-instance presentation.
+
+The publishing script disables seeded demo accounts before starting the
+public server, including accounts left in an existing local database. The
+`seed_demo` command only works in local development and generates new random
+passwords, shown only in that command's terminal output. Django settings,
+Python files, and templates are server-side and are not served as web pages;
+HTML, JavaScript, and CSS sent to browsers are public by design and must never
+contain secrets.
+
+`check --deploy` may report that `SECURE_HSTS_INCLUDE_SUBDOMAINS` and
+`SECURE_HSTS_PRELOAD` are disabled. They are intentionally opt-in: enable
+subdomain HSTS only when every subdomain is HTTPS-only, and enable preload
+only after reviewing the browser preload-list requirements and impact. These
+are the remaining warnings in Quick Tunnel and production modes. Running
+`check --deploy` in default development mode also reports W004, W008, W009,
+W012, W016, and W018 because development deliberately uses no HSTS or HTTPS
+redirect, a development-only secret key, insecure cookies, and `DEBUG=True`;
+do not expose that mode publicly.
+
+### Moving to a stable custom domain
+
+Use `DJANGO_DEPLOYMENT_MODE=production`, set a private `DJANGO_SECRET_KEY`,
+and set `DJANGO_ALLOWED_HOSTS` to exact domain names (for example
+`app.example.com,www.example.com`). Set
+`DJANGO_CSRF_TRUSTED_ORIGINS=https://app.example.com` when the trusted origin
+differs from the request host. Production requires HTTPS and enables one-year
+HSTS; verify HTTPS and all needed subdomains before deploying because browsers
+cache HSTS. If TLS terminates at a reverse proxy, set
+`DJANGO_TRUST_X_FORWARDED_PROTO=true` only when that proxy replaces incoming
+forwarded-protocol headers and the Django origin is network-restricted.
+
+### Local demo data
+
+Run `uv run python manage.py seed_demo` only in development to create sample
+accounts and data. It generates fresh random passwords and prints them only
+to the local terminal. For a public server, use the publishing script; it
+deactivates seeded accounts before launch.
 
 ## Tests
 
@@ -263,7 +322,7 @@ Or just use **Sign up** on the landing page and pick a role.
 uv run python manage.py test
 ```
 
-23 tests cover the auth flow (`is_pharmacy` routing, role guards), the supplier
+Tests cover the auth flow (`is_pharmacy` routing, role guards), the supplier
 selling page, pharmacy search filters, cart/checkout (one order per supplier,
 stock validation), the order lifecycle (supplier status flow, pharmacy receipt
 → inventory, cancellation rules, ownership), and the supplier
@@ -292,4 +351,4 @@ and URL namespaces (`accounts:login`, …) keep working as-is.
 Notes:
 - Revenue in analytics counts orders that are Confirmed, Shipped or Delivered (not Pending/Cancelled).
 - Supplier stock is validated at checkout; it is not reserved/deducted automatically.
-- `SECRET_KEY`/`DEBUG` in `config/settings.py` are development defaults — override them for production.
+- Local development uses a non-production development key and `DEBUG=True`; non-development modes require environment configuration.
